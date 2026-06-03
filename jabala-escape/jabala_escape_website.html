@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jabala Escape | Luxury & Bespoke Travel Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf8eb',
+                            100: '#f5edd0',
+                            200: '#ebd99f',
+                            300: '#dec066',
+                            400: '#d2a63b',
+                            500: '#c58e2b', // Main Gold
+                            600: '#aa7120',
+                            700: '#89541a',
+                            800: '#6f431b',
+                            900: '#5c3619',
+                        },
+                        emerald: {
+                            950: '#022c22', // Deep Dark Emerald for premium feel
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf9f6; /* Off-white premium background */
+        }
+        .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="text-neutral-800 overflow-x-hidden">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-emerald-950/90 backdrop-blur-md border-b border-gold-500/20 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-start">
+                <span class="font-luxury text-2xl font-bold tracking-widest text-gold-400">JABALA</span>
+                <span class="text-[10px] tracking-[0.25em] text-stone-300 font-light -mt-1">ESCAPE</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest font-medium">
+                <a href="#beranda" class="text-gold-400 hover:text-gold-300 transition-colors">Beranda</a>
+                <a href="#tentang" class="text-stone-300 hover:text-gold-400 transition-colors">Tentang Kami</a>
+                <a href="#destinasi" class="text-stone-300 hover:text-gold-400 transition-colors">Destinasi</a>
+                <a href="#pengalaman" class="text-stone-300 hover:text-gold-400 transition-colors">Layanan</a>
+                <a href="#kontak" class="text-stone-300 hover:text-gold-400 transition-colors">Hubungi Kami</a>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#kontak" class="px-6 py-2.5 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-emerald-950 font-bold rounded-sm text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold-500/10">
+                    Pesan Sekarang
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gold-400 focus:outline-none" id="mobile-menu-btn" aria-label="Buka Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer (Hidden by default) -->
+        <div class="hidden md:hidden absolute top-full left-0 w-full bg-emerald-950 border-t border-gold-500/20 py-6 px-6 shadow-2xl transition-all" id="mobile-menu">
+            <div class="flex flex-col space-y-4 text-sm uppercase tracking-widest font-medium">
+                <a href="#beranda" class="text-gold-400 py-2 border-b border-stone-800" onclick="toggleMenu()">Beranda</a>
+                <a href="#tentang" class="text-stone-300 hover:text-gold-400 py-2 border-b border-stone-800" onclick="toggleMenu()">Tentang Kami</a>
+                <a href="#destinasi" class="text-stone-300 hover:text-gold-400 py-2 border-b border-stone-800" onclick="toggleMenu()">Destinasi</a>
+                <a href="#pengalaman" class="text-stone-300 hover:text-gold-400 py-2 border-b border-stone-800" onclick="toggleMenu()">Layanan</a>
+                <a href="#kontak" class="text-stone-300 hover:text-gold-400 py-2" onclick="toggleMenu()">Hubungi Kami</a>
+                <a href="#kontak" class="w-full text-center py-3 bg-gold-500 text-emerald-950 font-bold rounded-sm text-xs uppercase tracking-wider mt-4" onclick="toggleMenu()">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="beranda" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Slider/Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" alt="Pantai Mewah" class="w-full h-full object-cover brightness-[0.4]" id="hero-bg">
+        </div>
+
+        <!-- Floating Geometric Accents -->
+        <div class="absolute inset-0 pointer-events-none border-[12px] border-gold-500/10 m-6 md:m-12 z-10"></div>
+
+        <!-- Content -->
+        <div class="relative z-20 text-center px-6 max-w-4xl">
+            <span class="text-gold-400 tracking-[0.4em] text-xs md:text-sm uppercase font-semibold mb-4 block">PREMIUM TRAVEL EXPERIENCES</span>
+            <h1 class="font-luxury text-4xl md:text-7xl text-white font-extrabold tracking-wide leading-tight mb-6">
+                Temukan Keajaiban Dunia Bersama Kami
+            </h1>
+            <p class="text-stone-200 text-base md:text-xl font-light tracking-wide max-w-2xl mx-auto mb-10">
+                Jabala Escape menghadirkan perjalanan eksklusif yang dirancang khusus untuk kenyamanan dan petualangan tak terlupakan Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#destinasi" class="w-full sm:w-auto px-8 py-4 bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold rounded-sm text-sm uppercase tracking-wider transition-all shadow-xl shadow-gold-500/20">
+                    Jelajahi Destinasi
+                </a>
+                <a href="#tentang" class="w-full sm:w-auto px-8 py-4 border border-white hover:border-gold-400 hover:text-gold-400 text-white font-bold rounded-sm text-sm uppercase tracking-wider transition-all">
+                    Pelajari Selengkapnya
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-16 z-20 animate-bounce">
+            <a href="#tentang" class="text-gold-400/80 hover:text-gold-400 transition-colors">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- BRAND STORY / TENTANG KAMI -->
+    <section id="tentang" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            <!-- Elegant Image Layout -->
+            <div class="lg:col-span-6 relative">
+                <!-- Golden Back-frame -->
+                <div class="absolute -top-6 -left-6 w-full h-full border-2 border-gold-400/30 -z-0"></div>
+                <!-- Main Image -->
+                <div class="relative z-10 overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80" alt="Perjalanan Premium" class="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <!-- Floating Overlay Card -->
+                <div class="absolute -bottom-10 -right-6 bg-emerald-950 text-white p-6 md:p-8 shadow-xl z-20 max-w-[280px] border border-gold-500/30">
+                    <span class="font-luxury text-4xl text-gold-400 font-bold block mb-1">100%</span>
+                    <p class="text-xs uppercase tracking-widest text-stone-400 leading-relaxed">Kepuasan Perjalanan yang Terkurasi Sempurna</p>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="lg:col-span-6">
+                <span class="text-gold-600 tracking-[0.3em] text-xs uppercase font-semibold block mb-2">JABALA ESCAPE PHILOSOPHY</span>
+                <h2 class="font-luxury text-3xl md:text-5xl text-emerald-950 font-bold leading-tight mb-6">
+                    Mendefinisikan Ulang Arti Perjalanan Mewah
+                </h2>
+                <div class="w-20 h-1 bg-gold-500 mb-8"></div>
+                <p class="text-stone-600 leading-relaxed mb-6">
+                    Kami percaya bahwa perjalanan bukan sekadar berpindah dari satu tempat ke tempat lain. Ini adalah seni menyusun kenangan berharga, mencicipi budaya baru, dan menikmati kenyamanan mutlak tanpa kompromi.
+                </p>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    Dengan jaringan mitra hotel bintang lima global, transportasi privat, dan pemandu lokal bersertifikat, Jabala Escape siap mewujudkan liburan impian yang dipersonalisasi khusus hanya untuk Anda.
+                </p>
+                
+                <!-- Icons Grid -->
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start space-x-3">
+                        <div class="text-gold-500 mt-1"><i class="fa-solid fa-crown text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-stone-900 text-sm tracking-wide">Rencana Eksklusif</h4>
+                            <p class="text-xs text-stone-500 mt-1">Dibuat khusus sesuai dengan preferensi Anda.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="text-gold-500 mt-1"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-stone-900 text-sm tracking-wide">Privasi & Keamanan</h4>
+                            <p class="text-xs text-stone-500 mt-1">Perlindungan dan privasi terbaik sepanjang jalan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURATED DESTINATIONS -->
+    <section id="destinasi" class="py-24 bg-[#f5f4ef] border-y border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-600 tracking-[0.3em] text-xs uppercase font-semibold block mb-2">CURATED ESCAPES</span>
+                <h2 class="font-luxury text-3xl md:text-5xl text-emerald-950 font-bold mb-4">Destinasi Pilihan Terbaik</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mb-6"></div>
+                <p class="text-stone-600 text-sm md:text-base">
+                    Jelajahi pilihan gerbang surga duniawi yang kami kurasi secara khusus untuk petualangan megah Anda berikutnya.
+                </p>
+            </div>
+
+            <!-- Destination Filters -->
+            <div class="flex justify-center flex-wrap gap-4 mb-12">
+                <button onclick="filterDestinations('all')" class="dest-btn px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-950 text-gold-400 border border-gold-500/20 active-tab transition-all">Semua</button>
+                <button onclick="filterDestinations('pantai')" class="dest-btn px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-stone-600 border border-stone-200 hover:border-gold-500/40 transition-all">Pantai & Pulau</button>
+                <button onclick="filterDestinations('budaya')" class="dest-btn px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-stone-600 border border-stone-200 hover:border-gold-500/40 transition-all">Budaya & Sejarah</button>
+                <button onclick="filterDestinations('gunung')" class="dest-btn px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-stone-600 border border-stone-200 hover:border-gold-500/40 transition-all">Pegunungan</button>
+            </div>
+
+            <!-- Destinations Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+                <!-- Bali (Pantai) -->
+                <div class="bg-white rounded-sm overflow-hidden shadow-lg border border-stone-200/50 group transition-all duration-300 hover:-translate-y-2 dest-card" data-category="pantai">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" alt="Bali Resort" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-950/95 text-gold-400 text-[10px] tracking-widest uppercase font-bold px-3 py-1.5 border border-gold-500/30">
+                            Eksklusif
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gold-600 font-semibold uppercase tracking-widest">Indonesia</span>
+                            <span class="text-xs text-stone-500"><i class="fa-solid fa-star text-gold-500 mr-1"></i>4.9</span>
+                        </div>
+                        <h3 class="font-luxury text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">The Ritz-Carlton Reserve, Bali</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Merasakan kedamaian spiritual berpadu dengan vila privat tepi pantai berstandar kelas dunia.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100">
+                            <div>
+                                <span class="text-[10px] text-stone-400 block uppercase tracking-wider">Mulai dari</span>
+                                <span class="text-sm font-bold text-emerald-950">Rp 12.500.000 <span class="text-xs font-normal text-stone-500">/ malam</span></span>
+                            </div>
+                            <a href="#kontak" class="text-gold-600 hover:text-gold-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                Pesan <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kyoto (Budaya) -->
+                <div class="bg-white rounded-sm overflow-hidden shadow-lg border border-stone-200/50 group transition-all duration-300 hover:-translate-y-2 dest-card" data-category="budaya">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80" alt="Kyoto Pagoda" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-950/95 text-gold-400 text-[10px] tracking-widest uppercase font-bold px-3 py-1.5 border border-gold-500/30">
+                            Budaya Premium
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gold-600 font-semibold uppercase tracking-widest">Jepang</span>
+                            <span class="text-xs text-stone-500"><i class="fa-solid fa-star text-gold-500 mr-1"></i>4.8</span>
+                        </div>
+                        <h3 class="font-luxury text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">Traditional Ryokan Heritage, Kyoto</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Meresapi tradisi kuno Jepang dengan layanan keramahtamahan bintang lima legendaris.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100">
+                            <div>
+                                <span class="text-[10px] text-stone-400 block uppercase tracking-wider">Mulai dari</span>
+                                <span class="text-sm font-bold text-emerald-950">Rp 18.200.000 <span class="text-xs font-normal text-stone-500">/ malam</span></span>
+                            </div>
+                            <a href="#kontak" class="text-gold-600 hover:text-gold-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                Pesan <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Swiss Alps (Gunung) -->
+                <div class="bg-white rounded-sm overflow-hidden shadow-lg border border-stone-200/50 group transition-all duration-300 hover:-translate-y-2 dest-card" data-category="gunung">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=600&q=80" alt="Swiss Chalet" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-950/95 text-gold-400 text-[10px] tracking-widest uppercase font-bold px-3 py-1.5 border border-gold-500/30">
+                            Eksklusif Chalet
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gold-600 font-semibold uppercase tracking-widest">Swiss</span>
+                            <span class="text-xs text-stone-500"><i class="fa-solid fa-star text-gold-500 mr-1"></i>5.0</span>
+                        </div>
+                        <h3 class="font-luxury text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">Chalet de Prestige, Zermatt</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Pemandangan puncak Matterhorn langsung dari jacuzzi hangat luar ruangan pribadi Anda.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100">
+                            <div>
+                                <span class="text-[10px] text-stone-400 block uppercase tracking-wider">Mulai dari</span>
+                                <span class="text-sm font-bold text-emerald-950">Rp 26.000.000 <span class="text-xs font-normal text-stone-500">/ malam</span></span>
+                            </div>
+                            <a href="#kontak" class="text-gold-600 hover:text-gold-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                Pesan <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cappadocia (Gunung / Budaya) -->
+                <div class="bg-white rounded-sm overflow-hidden shadow-lg border border-stone-200/50 group transition-all duration-300 hover:-translate-y-2 dest-card" data-category="budaya">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?auto=format&fit=crop&w=600&q=80" alt="Cappadocia Balon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-950/95 text-gold-400 text-[10px] tracking-widest uppercase font-bold px-3 py-1.5 border border-gold-500/30">
+                            Balon Udara Privat
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gold-600 font-semibold uppercase tracking-widest">Turki</span>
+                            <span class="text-xs text-stone-500"><i class="fa-solid fa-star text-gold-500 mr-1"></i>4.9</span>
+                        </div>
+                        <h3 class="font-luxury text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">Museum Cave Suites, Cappadocia</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Menginap di hotel gua bersejarah mewah dengan pemandangan balon udara fajar yang magis.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100">
+                            <div>
+                                <span class="text-[10px] text-stone-400 block uppercase tracking-wider">Mulai dari</span>
+                                <span class="text-sm font-bold text-emerald-950">Rp 14.800.000 <span class="text-xs font-normal text-stone-500">/ malam</span></span>
+                            </div>
+                            <a href="#kontak" class="text-gold-600 hover:text-gold-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                Pesan <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maldives (Pantai) -->
+                <div class="bg-white rounded-sm overflow-hidden shadow-lg border border-stone-200/50 group transition-all duration-300 hover:-translate-y-2 dest-card" data-category="pantai">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=600&q=80" alt="Maldives Overwater Villa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-950/95 text-gold-400 text-[10px] tracking-widest uppercase font-bold px-3 py-1.5 border border-gold-500/30">
+                            Private Island
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gold-600 font-semibold uppercase tracking-widest">Maladewa</span>
+                            <span class="text-xs text-stone-500"><i class="fa-solid fa-star text-gold-500 mr-1"></i>5.0</span>
+                        </div>
+                        <h3 class="font-luxury text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">Soneva Jani Luxury Resort</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Vila di atas air laut jernih dilengkapi seluncuran air pribadi menuju samudera.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100">
+                            <div>
+                                <span class="text-[10px] text-stone-400 block uppercase tracking-wider">Mulai dari</span>
+                                <span class="text-sm font-bold text-emerald-950">Rp 32.000.000 <span class="text-xs font-normal text-stone-500">/ malam</span></span>
+                            </div>
+                            <a href="#kontak" class="text-gold-600 hover:text-gold-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                Pesan <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bromo (Gunung) -->
+                <div class="bg-white rounded-sm overflow-hidden shadow-lg border border-stone-200/50 group transition-all duration-300 hover:-translate-y-2 dest-card" data-category="gunung">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80" alt="Bromo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-950/95 text-gold-400 text-[10px] tracking-widest uppercase font-bold px-3 py-1.5 border border-gold-500/30">
+                            Lokal Eksotis
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gold-600 font-semibold uppercase tracking-widest">Indonesia</span>
+                            <span class="text-xs text-stone-500"><i class="fa-solid fa-star text-gold-500 mr-1"></i>4.9</span>
+                        </div>
+                        <h3 class="font-luxury text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">Plataran Bromo Resort & Spa</h3>
+                        <p class="text-stone-600 text-xs leading-relaxed mb-6">Menyaksikan kemegahan kawah Bromo yang mistis di balik kabut dari resort bintang lima.</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100">
+                            <div>
+                                <span class="text-[10px] text-stone-400 block uppercase tracking-wider">Mulai dari</span>
+                                <span class="text-sm font-bold text-emerald-950">Rp 6.900.000 <span class="text-xs font-normal text-stone-500">/ malam</span></span>
+                            </div>
+                            <a href="#kontak" class="text-gold-600 hover:text-gold-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                Pesan <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM EXPERIENCES / LAYANAN -->
+    <section id="pengalaman" class="py-24 bg-emerald-950 text-white relative">
+        <!-- Overlay Texture -->
+        <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#d2a63b_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-400 tracking-[0.3em] text-xs uppercase font-semibold block mb-2">ULTIMATE LUXURY SERVICES</span>
+                <h2 class="font-luxury text-3xl md:text-5xl text-white font-bold mb-4">Pengalaman Di Luar Ekspektasi</h2>
+                <div class="w-20 h-1 bg-gold-400 mx-auto mb-6"></div>
+                <p class="text-stone-300 text-sm md:text-base">
+                    Kami tidak hanya memberikan tempat tinggal mewah, kami merancang petualangan eksklusif yang tak dapat Anda temukan di tempat lain.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-8 border border-gold-500/10 hover:border-gold-500/40 bg-white/5 backdrop-blur-sm rounded-sm transition-all group duration-500">
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold-500 to-gold-600 text-emerald-950 flex items-center justify-center text-2xl rounded-sm mb-8 transition-transform group-hover:rotate-12 duration-500">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3 class="font-luxury text-2xl font-bold mb-4 text-gold-400">Penerbangan Jet Privat</h3>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        Lewati antrean bandara dan nikmati ketenangan terbang tinggi dengan rute khusus yang disesuaikan secara dinamis untuk efisiensi waktu Anda.
+                    </p>
+                    <a href="#kontak" class="text-gold-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                        Pelajari Selengkapnya <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-8 border border-gold-500/10 hover:border-gold-500/40 bg-white/5 backdrop-blur-sm rounded-sm transition-all group duration-500">
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold-500 to-gold-600 text-emerald-950 flex items-center justify-center text-2xl rounded-sm mb-8 transition-transform group-hover:rotate-12 duration-500">
+                        <i class="fa-solid fa-ship"></i>
+                    </div>
+                    <h3 class="font-luxury text-2xl font-bold mb-4 text-gold-400">Charter Yacht Mewah</h3>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        Berlayar melintasi gugusan kepulauan indah dengan kru terbaik, koki pribadi papan atas, serta kabin setingkat hotel bintang lima superior.
+                    </p>
+                    <a href="#kontak" class="text-gold-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                        Pelajari Selengkapnya <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-8 border border-gold-500/10 hover:border-gold-500/40 bg-white/5 backdrop-blur-sm rounded-sm transition-all group duration-500">
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold-500 to-gold-600 text-emerald-950 flex items-center justify-center text-2xl rounded-sm mb-8 transition-transform group-hover:rotate-12 duration-500">
+                        <i class="fa-solid fa-bell-concierge"></i>
+                    </div>
+                    <h3 class="font-luxury text-2xl font-bold mb-4 text-gold-400">Butler Privat 24/7</h3>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        Dari reservasi restoran berbintang michelin hingga penanganan bagasi, asisten pribadi kami berdedikasi melayani semua kebutuhan Anda kapan pun.
+                    </p>
+                    <a href="#kontak" class="text-gold-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                        Pelajari Selengkapnya <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-600 tracking-[0.3em] text-xs uppercase font-semibold block mb-2">SHARED MEMORIES</span>
+                <h2 class="font-luxury text-3xl md:text-5xl text-emerald-950 font-bold mb-4">Apa Kata Penjelajah Kami</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mb-6"></div>
+            </div>
+
+            <!-- Testimonials Slider Wrapper (Pure JS Minimal) -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden">
+                    <div class="flex transition-transform duration-500 ease-in-out" id="testimonial-slider" style="transform: translateX(0%);">
+                        <!-- Testi 1 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12 text-center">
+                            <div class="text-gold-500 text-3xl mb-6"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="font-luxury text-xl md:text-2xl text-stone-700 italic leading-relaxed mb-8">
+                                "Sempurna adalah satu kata yang bisa mendefinisikan Jabala Escape. Liburan kami ke Zermatt diatur tanpa cacat sedikit pun. Dari jet charter hingga santapan privat di gunung salju."
+                            </p>
+                            <div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-3 border-2 border-gold-500">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80" alt="Andri Wijaya" class="w-full h-full object-cover">
+                            </div>
+                            <h5 class="font-bold text-stone-900 tracking-wide text-sm">Andri & Amalia Wijaya</h5>
+                            <span class="text-[10px] text-stone-400 uppercase tracking-widest block">Pengusaha Properti</span>
+                        </div>
+                        
+                        <!-- Testi 2 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12 text-center">
+                            <div class="text-gold-500 text-3xl mb-6"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="font-luxury text-xl md:text-2xl text-stone-700 italic leading-relaxed mb-8">
+                                "Pengalaman di Maldives bersama keluarga tidak akan pernah terlupakan. Semua kebutuhan kami telah dipersiapkan bahkan sebelum kami memikirkannya. Sangat direkomendasikan!"
+                            </p>
+                            <div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-3 border-2 border-gold-500">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80" alt="Saskia Kirana" class="w-full h-full object-cover">
+                            </div>
+                            <h5 class="font-bold text-stone-900 tracking-wide text-sm">Dr. Saskia Kirana</h5>
+                            <span class="text-[10px] text-stone-400 uppercase tracking-widest block">Dokter Spesialis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <button onclick="slidePrev()" class="absolute left-0 top-1/2 -translate-y-1/2 text-gold-600 hover:text-gold-500 bg-stone-50 hover:bg-stone-100 border border-stone-200/60 p-3 rounded-full shadow-md z-10 focus:outline-none">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <button onclick="slideNext()" class="absolute right-0 top-1/2 -translate-y-1/2 text-gold-600 hover:text-gold-500 bg-stone-50 hover:bg-stone-100 border border-stone-200/60 p-3 rounded-full shadow-md z-10 focus:outline-none">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY FORM / HUBUNGI KAMI -->
+    <section id="kontak" class="py-24 bg-[#eae8e1] relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-emerald-950 text-white shadow-2xl rounded-sm border border-gold-500/20 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    
+                    <!-- Left Side Info -->
+                    <div class="p-8 md:p-12 md:col-span-5 bg-gradient-to-b from-emerald-900 to-emerald-950 flex flex-col justify-between border-b md:border-b-0 md:border-r border-gold-500/20">
+                        <div>
+                            <span class="text-gold-400 tracking-[0.2em] text-xs uppercase font-semibold mb-2 block">MULAI RENCANA</span>
+                            <h3 class="font-luxury text-3xl font-bold text-white mb-6">Konsultasi Eksklusif</h3>
+                            <p class="text-stone-300 text-xs leading-relaxed mb-8">
+                                Hubungi perancang perjalanan ahli kami untuk mulai merancang rencana liburan eksklusif Anda hari ini.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-4 text-xs text-stone-300">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-phone text-gold-400"></i>
+                                <span>+62 811 2345 6789</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-envelope text-gold-400"></i>
+                                <span>concierge@jabalaescape.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-location-dot text-gold-400"></i>
+                                <span>Sudirman Central Business District, Jakarta</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side Form -->
+                    <div class="p-8 md:p-12 md:col-span-7">
+                        <form id="booking-form" onsubmit="submitForm(event)">
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2" for="name">Nama Lengkap</label>
+                                    <input type="text" id="name" required class="w-full bg-emerald-900/40 border border-gold-500/20 rounded-none px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400 transition-colors">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2" for="email">Surel (Email)</label>
+                                        <input type="email" id="email" required class="w-full bg-emerald-900/40 border border-gold-500/20 rounded-none px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2" for="phone">No. Handphone / WA</label>
+                                        <input type="tel" id="phone" required class="w-full bg-emerald-900/40 border border-gold-500/20 rounded-none px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400 transition-colors">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2" for="dest">Destinasi Impian</label>
+                                    <select id="dest" class="w-full bg-emerald-900/40 border border-gold-500/20 rounded-none px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400 transition-colors">
+                                        <option value="Bali" class="text-neutral-900">Bali, Indonesia</option>
+                                        <option value="Kyoto" class="text-neutral-900">Kyoto, Jepang</option>
+                                        <option value="Swiss" class="text-neutral-900">Zermatt, Swiss</option>
+                                        <option value="Cappadocia" class="text-neutral-900">Cappadocia, Turki</option>
+                                        <option value="Maldives" class="text-neutral-900">Maldives</option>
+                                        <option value="Bromo" class="text-neutral-900">Bromo, Indonesia</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2" for="message">Pesan Tambahan (Catatan Khusus)</label>
+                                    <textarea id="message" rows="4" class="w-full bg-emerald-900/40 border border-gold-500/20 rounded-none px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400 transition-colors" placeholder="Tuliskan tanggal yang Anda inginkan atau permintaan khusus..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-emerald-950 font-bold uppercase tracking-widest text-xs transition-all shadow-xl shadow-gold-500/10">
+                                    Ajukan Rencana Perjalanan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-950 text-stone-300 border-t border-gold-500/20 py-16 relative">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Brand -->
+            <div class="md:col-span-1">
+                <a href="#" class="flex flex-col items-start mb-6">
+                    <span class="font-luxury text-3xl font-bold tracking-widest text-gold-400">JABALA</span>
+                    <span class="text-[11px] tracking-[0.25em] text-stone-300 font-light -mt-1">ESCAPE</span>
+                </a>
+                <p class="text-stone-400 text-xs leading-relaxed mb-6">
+                    Menghadirkan layanan rencana perjalanan mewah dan eksklusif kelas dunia untuk para penjelajah sejati.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-stone-400 hover:text-gold-400 transition-colors"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="text-stone-400 hover:text-gold-400 transition-colors"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                    <a href="#" class="text-stone-400 hover:text-gold-400 transition-colors"><i class="fa-brands fa-twitter text-lg"></i></a>
+                    <a href="#" class="text-stone-400 hover:text-gold-400 transition-colors"><i class="fa-brands fa-pinterest text-lg"></i></a>
+                </div>
+            </div>
+
+            <!-- Destinasi Populer -->
+            <div>
+                <h4 class="font-luxury text-lg text-white font-bold tracking-wide mb-6">Destinasi Populer</h4>
+                <ul class="space-y-3 text-xs text-stone-400">
+                    <li><a href="#destinasi" class="hover:text-gold-400 transition-colors">The Ritz-Carlton Bali</a></li>
+                    <li><a href="#destinasi" class="hover:text-gold-400 transition-colors">Traditional Ryokan Kyoto</a></li>
+                    <li><a href="#destinasi" class="hover:text-gold-400 transition-colors">Chalet de Prestige Swiss</a></li>
+                    <li><a href="#destinasi" class="hover:text-gold-400 transition-colors">Soneva Jani Maldives</a></li>
+                </ul>
+            </div>
+
+            <!-- Tautan Penting -->
+            <div>
+                <h4 class="font-luxury text-lg text-white font-bold tracking-wide mb-6">Tautan Penting</h4>
+                <ul class="space-y-3 text-xs text-stone-400">
+                    <li><a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a></li>
+                    <li><a href="#tentang" class="hover:text-gold-400 transition-colors">Tentang Kami</a></li>
+                    <li><a href="#pengalaman" class="hover:text-gold-400 transition-colors">Layanan Premium</a></li>
+                    <li><a href="#kontak" class="hover:text-gold-400 transition-colors">Hubungi Kami</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h4 class="font-luxury text-lg text-white font-bold tracking-wide mb-6">Langganan Warta</h4>
+                <p class="text-stone-400 text-xs leading-relaxed mb-4">
+                    Dapatkan buletin inspirasi perjalanan mewah bulanan langsung ke dalam kotak surat Anda.
+                </p>
+                <form onsubmit="subscribeNewsletter(event)" class="flex">
+                    <input type="email" id="newsletter-email" required placeholder="Alamat Surel..." class="w-full bg-emerald-900/40 border border-gold-500/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400">
+                    <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold px-4 transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Copyright Line -->
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-gold-500/10 text-center text-xs text-stone-500">
+            <p>&copy; 2026 Jabala Escape Travel Group. Semua hak dilindungi undang-undang.</p>
+        </div>
+    </footer>
+
+    <!-- MODERN MODAL NOTIFICATION (No browser alerts) -->
+    <div id="modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-emerald-950/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white border-2 border-gold-500 max-w-md w-full p-8 shadow-2xl relative text-center rounded-sm">
+            <div class="w-16 h-16 bg-gold-100 text-gold-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                <i id="modal-icon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modal-title" class="font-luxury text-2xl font-bold text-emerald-950 mb-2">Terima Kasih</h3>
+            <p id="modal-desc" class="text-stone-600 text-sm mb-8 leading-relaxed">Permintaan konsultasi Anda telah berhasil kami terima. Concierge kami akan menghubungi Anda dalam waktu maksimal 24 jam.</p>
+            <button onclick="closeModal()" class="w-full py-3 bg-emerald-950 hover:bg-emerald-900 text-gold-400 font-bold uppercase tracking-wider text-xs transition-colors">
+                Tutup Panduan
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // MOBILE DRAWER NAVIGATION MENU
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark text-2xl"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars text-2xl"></i>';
+            }
+        });
+
+        function toggleMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars text-2xl"></i>';
+        }
+
+        // SCROLL NAVBAR TRANSITIONEFFECTS
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+
+        // HERO SLIDESHOW (Simple Carousel Auto Run)
+        const bgs = [
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80', // Beach
+            'https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1920&q=80', // Desert Mountain
+            'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80'  // Luxury Resort Pool
+        ];
+        let currentBgIndex = 0;
+        const heroBg = document.getElementById('hero-bg');
+
+        setInterval(() => {
+            currentBgIndex = (currentBgIndex + 1) % bgs.length;
+            heroBg.style.opacity = '0';
+            setTimeout(() => {
+                heroBg.src = bgs[currentBgIndex];
+                heroBg.style.opacity = '1';
+            }, 500);
+        }, 6000);
+
+        // TESTIMONIALS SLIDER
+        let currentSlide = 0;
+        const slider = document.getElementById('testimonial-slider');
+        const totalSlides = 2; // Sesuai jumlah slide
+
+        function updateSlide() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function slideNext() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function slidePrev() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        // DESTINATIONS CATEGORY FILTERING
+        function filterDestinations(category) {
+            const cards = document.querySelectorAll('.dest-card');
+            const buttons = document.querySelectorAll('.dest-btn');
+
+            // Ubah gaya tombol filter aktif
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'Semua')) {
+                    btn.className = 'dest-btn px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-950 text-gold-400 border border-gold-500/20 active-tab transition-all';
+                } else {
+                    btn.className = 'dest-btn px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-stone-600 border border-stone-200 hover:border-gold-500/40 transition-all';
+                }
+            });
+
+            // Saring Card berdasarkan data-category
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // MODAL MANAGEMENT
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalIcon = document.getElementById('modal-icon');
+
+        function openModal(title, description, isSuccess = true) {
+            modalTitle.innerText = title;
+            modalDesc.innerText = description;
+            if (isSuccess) {
+                modalIcon.className = "fa-solid fa-circle-check";
+                modalIcon.parentElement.className = "w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6";
+            } else {
+                modalIcon.className = "fa-solid fa-triangle-exclamation";
+                modalIcon.parentElement.className = "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6";
+            }
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // CONTACT INQUIRY FORM SUBMIT handler
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const dest = document.getElementById('dest').value;
+
+            // Membuka modal khusus
+            openModal(
+                "Terima Kasih, " + name + "!", 
+                "Keinginan perjalanan Anda ke " + dest + " telah disimpan oleh asisten concierge eksklusif kami. Kami akan merancang rencana terbaik dan menghubungi Anda segera."
+            );
+            document.getElementById('booking-form').reset();
+        }
+
+        // NEWSLETTER SUBMIT
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            openModal(
+                "Pendaftaran Berhasil", 
+                "Surel Anda (" + email + ") telah ditambahkan ke dalam daftar prioritas buletin bulanan Jabala Escape."
+            );
+            document.getElementById('newsletter-email').value = "";
+        }
+    </script>
+</body>
+</html>
